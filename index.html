@@ -1632,5 +1632,9 @@ function tanTuMenu(){const u=Math.pow(3,S.r);mode='choice';choices=[['Tặng lin
   ['Chắp tay rồi đi tiếp',()=>say(['Ngươi chắp tay, tán tu cười rồi nhìn theo.'])]];render()}
 const _go4=go;go=function(k){const a=S.loc;_go4(k);if(S.loc===a||mode!=='story'||Math.random()>.12)return;q.push('Giữa đường, một tán tu ngồi bên tảng đá vẫy tay gọi ngươi.');const old=after;after=()=>{if(old)old();tanTuMenu()}};
 const _fo3=fortune;fortune=function(){if(Math.random()<.12){if(aging(1))return;say(['Bên một gốc cổ thụ, một tán tu đang nhóm lửa nướng củ rừng.','Hắn ngẩng lên nhìn ngươi.'],tanTuMenu);return}_fo3()};
-</script></body>
+</script><script>
+/* ===== Nạp 1 file bundle.js duy nhất (GitHub tự gộp tất cả up-*.js vào đó). Cache 10 phút. ===== */
+(function(){var s=document.createElement('script');s.src='bundle.js?t='+Math.floor(Date.now()/600000);s.onerror=function(){s.remove()};document.body.appendChild(s)})();
+</script>
+</body>
 </html>
