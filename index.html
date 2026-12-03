@@ -168,9 +168,9 @@ html,body{color:#2a2420}
   <script src="man-hinh-cho.js"></script>
 <script>
 ManHinhCho.show({
-  saveKey: 'vkt',
-  onStart()    {},
-  onContinue() {}
+  hasSave:()=>{try{return localStorage.getItem('vk_auto')!==null}catch(e){return false}},
+  onStart(){showDiff()},
+  onContinue(){try{const a=JSON.parse(localStorage.getItem('vk_auto'));DIF=DIFS.find(d=>d.id===a.dif)||DIFS[1];kiepMax=a.km||1;if(!applySnap(a.s))showDiff()}catch(e){showDiff()}}
 });
 </script>
 <script>
@@ -821,7 +821,7 @@ function setG(g){S.g=g;rollLook();if(g==='nu'){S.sp.than+=3;S.sp.van++}else{S.sp
   const k=pick(Object.keys(GC));S.gc=k;GC[k].f(S);
   say(['Thể chất của ngươi là '+S.th.n+': '+S.th.d+'.','Số mệnh định ngươi sinh ra trong gia cảnh: '+GC[k].n+'.','Quà khởi đầu: '+GC[k].d+'.',(S.g==='nu'?'Là nữ tử, ngươi bước lên đường tu tiên với tâm tư cẩn trọng hơn người.':'Là nam tử, ngươi gánh theo kỳ vọng của gia tộc mà bước lên đường tu tiên.')])}
 function sitSvg(){return S.g==='nu'?sitSvgNu():sitSvgOld()}
-showDiff();
+/* showDiff() chuyển sang màn hình chờ */
 </script>
 
 <script>
@@ -913,6 +913,17 @@ migrate();
 if(_vk()!==VERSION){try{localStorage.setItem('vkver',VERSION)}catch(e){}setTimeout(showLog,400)}
 checkUpdate();
 
+
+/* ===== Tự lưu để nút TIẾP TỤC hoạt động ===== */
+let _lastSave=0,_warned=false;
+function autoSave(force){const n=Date.now();if(!force&&n-_lastSave<400)return;
+ try{const s=snapshot();if(!s)return;_lastSave=n;localStorage.setItem('vk_auto',JSON.stringify({s:s,dif:DIF.id,km:kiepMax,t:n}))}
+ catch(e){if(!_warned){_warned=true;try{alert('Không lưu được: app/trình duyệt đang chặn bộ nhớ. ('+e.name+')')}catch(x){}}}}
+const _render=render;render=function(){const r=_render.apply(this,arguments);autoSave();return r};
+setInterval(()=>autoSave(true),1000);
+['click','touchend','keyup'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(autoSave,50),true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)autoSave(true)});
+['pagehide','blur','freeze','beforeunload'].forEach(ev=>addEventListener(ev,()=>autoSave(true)));
 </script>
 </body>
 </html>
