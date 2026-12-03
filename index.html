@@ -223,7 +223,7 @@ setTimeout(_showSplash,2000);
 const R=['Phàm Nhân','Luyện Khí','Trúc Cơ','Kết Đan','Nguyên Anh','Hóa Thần','Luyện Hư','Hợp Thể','Đại Thừa','Độ Kiếp'];
 const THO=[70,120,280,600,1300,2800,5000,10000,22000,55000];
 const f1=x=>(Math.round(x*10)/10).toLocaleString('vi-VN',{maximumFractionDigits:1});
-const SUB=['Sơ kì','Trung kì','Hậu kì','Viên mãn','Đại viên mãn'],SUBW=[.12,.16,.2,.24,.28];
+const SUB=['Sơ kì','Trung kì','Hậu kì','Đại viên mãn'],SUBP=['Luyện Bì','Luyện Cốt','Luyện Huyết'],SUBW=[.2,.25,.25,.3],mxSub=()=>(typeof S!=='undefined'&&S&&S.r===0)?2:3,subN=d=>(S.r===0?SUBP:SUB)[Math.min((S.sub||0)+(d||0),mxSub())];
 const gain=r=>Math.round(10*Math.pow(2.6,r)),need=r=>Math.round(gain(r)*30*(typeof S!=='undefined'&&S&&r===S.r?SUBW[S.sub||0]:1));
 const BASE=[.9,.75,.55,.4,.25,.15,.1,.06,.04,.02];
 const LT_IMG="data:image/webp;base64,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";
@@ -284,9 +284,9 @@ function breakthrough(){
   if(hasFx('tam_ma')){say(['Tâm ma đang bám đạo tâm, cưỡng ép đột phá chỉ tẩu hỏa nhập ma.','Hãy thanh tẩy bằng Thanh Tâm Đan hoặc hồi hướng công đức (tab Luyện đan).']);return}
   const nd=need(S.r),sb=S.sub||0;
   if(S.tu<nd){say(['Tu vi chưa đủ, cưỡng ép đột phá chỉ chuốc họa.','Cần '+fmt(nd)+' tu vi, hiện có '+fmt(S.tu)+'.']);return}
-  if(sb<4){
+  if(sb<mxSub()){
     if(Math.random()<subChance()){S.tu=Math.max(0,S.tu-nd);S.sub=sb+1;S.bn=null;
-      say(['Linh lực lắng xuống rồi dâng cao, bình cảnh nhỏ tan đi.','Ngươi đạt '+R[S.r]+' '+SUB[S.sub]+'. Thọ nguyên nay là '+fmt(tho())+' năm.'])}
+      say(['Linh lực lắng xuống rồi dâng cao, bình cảnh nhỏ tan đi.','Ngươi đạt '+R[S.r]+' '+subN()+'. Thọ nguyên nay là '+fmt(tho())+' năm.'])}
     else{S.tu=Math.floor(S.tu*.9);say(['Linh lực xung lên rồi tụt xuống, kinh mạch đau nhói.','Đột phá tiểu cảnh giới thất bại, hao một phần mười tu vi, mất một năm điều tức.'],()=>{aging(1)})}
     return}
   const ok=Math.random()<chanceNow();S.bonus=0;
@@ -362,7 +362,7 @@ const RANK=[['Ký danh đệ tử',0],['Ngoại môn',40],['Nội môn',150],['C
 function nav(){const n=$('#nav');n.replaceChildren();n.className=mode==='idle'?'':'off';
   TABS.filter(x=>x[0]!=='dp'||isDP()).forEach(([k,c,l])=>{const b=h('button','nv'+(tab===k?' on':''),null,()=>{if(mode!=='idle')return;tab=k;view='main';sel='';note='';if(k==='map')mapPos.center=true;render()});b.append(h('span','han',c),h('span','lb',l));n.append(b)})}
 function render(){
-  $('#kiep').textContent='['+DIF.n+'] Kiếp '+S.kiep+' · '+LOC[S.loc].n;$('#realm').textContent=R[S.r]+' · '+SUB[S.sub||0];
+  $('#kiep').textContent='['+DIF.n+'] Kiếp '+S.kiep+' · '+LOC[S.loc].n;$('#realm').textContent=R[S.r]+' · '+subN();
   $('#age').textContent='Linh căn '+S.ele+' · Tuổi '+Math.floor(S.age)+' / Thọ '+fmt(tho());{const e=$('#st');e.textContent='';const w=document.createElement('span');w.className='ltw';const im=document.createElement('img');im.src=LT_IMG;im.className='lt';im.alt='';w.append(im);e.append(w,'Linh thạch '+fmt(S.st)+(S.dec&&S.age<S.dec.until?' · ⚠ '+S.dec.n:''))}
   const nd=need(S.r);$('#tubar').style.width=Math.min(100,S.tu/nd*100)+'%';$('#tu').textContent='Tu vi '+f1(S.tu)+' / '+fmt(nd);{const bw=$('#bnw');if(S.bn){bw.style.display='';$('#bnbar').style.width=Math.min(100,S.bn.p/S.bn.m*100)+'%';$('#bn').textContent='Bình cảnh '+S.bn.p+'/'+S.bn.m}else bw.style.display='none'}
   $('#chance').textContent=chTxt();
@@ -375,7 +375,7 @@ function render(){
   if(mode==='choice'){if(S.th&&!S.gc){const pv=h('div','card pan sit');pv.innerHTML=sitSvg();pv.append(h('small',null,'Thể chất: '+S.th.n+' · linh căn '+S.ele));a.append(pv)}choices.forEach((c,i)=>a.append(h('button',i?'':'p',c[0],()=>{mode='idle';c[1]();render()})));return}
   ({bag:tBag,ky:tKy,log:tLog,sect:tSect,hoi:tHoi,cp:tCP,dp:tDP,sh:tSH,map:tMap,tb:tTB,y:tY,hd:tHD,dn:tDN})[tab](a)}
 function tBag(a){
-  bagView(a,x=>{x.append(h('button','p','Tu luyện 1 năm',()=>cultivate(1)),h('button',null,'Bế quan 10 năm',()=>cultivate(10)),h('button','p w',(S.sub||0)<4?'Đột phá → '+SUB[(S.sub||0)+1]:'Đột phá cảnh giới',breakthrough))});}
+  bagView(a,x=>{x.append(h('button','p','Tu luyện 1 năm',()=>cultivate(1)),h('button',null,'Bế quan 10 năm',()=>cultivate(10)),h('button','p w',(S.sub||0)<mxSub()?'Đột phá → '+subN(1):'Đột phá cảnh giới',breakthrough))});}
 function ev(a,t,sub,fn,at){const ty=[].concat(at||[]),ok=!at||ty.includes(LOC[S.loc].t);const r=h('div','item');const d=h('div','d',t);d.append(h('small',null,ok?sub:'Cần tới '+ty.map(x=>TN[x].toLowerCase()).join(' hoặc ')+' (mở Bản đồ)'));r.append(d,h('button',ok?'p':null,'Đi',fn,!ok));a.append(r)}
 let kyT='loc';
 function tKy(a){const b=h('div','bt');[['loc','Địa điểm'],['co','Cơ duyên']].forEach(([k,n])=>b.append(h('button',kyT===k?'p':null,n,()=>{kyT=k;view='main';render()})));a.append(b);
@@ -486,7 +486,7 @@ function sitSvg(){
 function slotEl(id,img,cnt,key,txt){const b=h('button','slot'+(sel===key?' sel':''),img?null:txt,()=>{sel=sel===key?'':key;note='';render()});
   if(img){const i=h('img');i.src=img;i.alt='';b.append(i)}if(cnt>1)b.append(h('em',null,cnt));return b}
 function bagView(a,mid){
-  const c1=h('div','card pan sit');c1.innerHTML=sitSvg();c1.append(h('small',null,'Đang ngồi thiền · '+(S.g==='nu'?'Nữ tu':'Nam tu')+' · '+(S.gc&&GC[S.gc]?GC[S.gc].n+' · ':'')+R[S.r]+' '+SUB[S.sub||0]+' · linh căn '+S.ele));
+  const c1=h('div','card pan sit');c1.innerHTML=sitSvg();c1.append(h('small',null,'Đang ngồi thiền · '+(S.g==='nu'?'Nữ tu':'Nam tu')+' · '+(S.gc&&GC[S.gc]?GC[S.gc].n+' · ':'')+R[S.r]+' '+subN()+' · linh căn '+S.ele));
   const c2=h('div','card pan');c2.append(h('div','ttl','THUỘC TÍNH'));const g=h('div','stats');
   ST.forEach(([k,n])=>{const d=h('div','stat',n);d.append(h('b',null,S.sp[k]));const m=h('div','mini');const i=h('i');i.style.width=Math.min(100,S.sp[k]/40*100)+'%';m.append(i);d.append(m);g.append(d)});
   const pwr=h('div','stat','Sức chiến');pwr.append(h('b',null,fmt(pw(S.r))));g.append(pwr);
@@ -584,7 +584,7 @@ function tHoi(a){const L=LOC[S.loc],here=L.t==='tran'||L.t==='thanh';
 
 Object.assign(TH,{dong:'洞'});Object.assign(TN,{dong:'Động phủ'});Object.assign(RAD,{dong:140});USE.dong='Động phủ: bế quan, linh khí tùy nơi.';
 const NP=['Thanh','Bạch','Huyền','Xích','Hắc','Tử','Kim','Ngọc','Thiên','Địa','Vân','Phong','Lôi','Băng','Hỏa','Linh','U','Cửu','Long','Phượng','Hổ','Nguyệt','Tinh','Hoàng','Lục','Tuyết','Ảo','Vô','Thái','Tiên','Hàn','Dương','Âm','Minh','Mặc','Trúc','Tùng','Liên','Hạc','Ly'],NS=['Hà','Lâm','Cốc','Nguyên','Phong','Đảo','Trì','Nhai','Khê','Lĩnh','Hải','Châu','Giang','Động','Viên','Đài','Quan','Lạc','Hạp','Phủ'];
-const KH={Kim:'Mộc',Mộc:'Thổ',Thổ:'Thủy',Thủy:'Hỏa',Hỏa:'Kim'},isDP=()=>['coc','dong'].includes(LOC[S.loc].t);
+const KH={Kim:'Mộc',Mộc:'Thổ',Thổ:'Thủy',Thủy:'Hỏa',Hỏa:'Kim'},isDP=()=>['coc','dong','rung','son'].includes(LOC[S.loc].t);
 const bq=(l,m)=>{S.bq.unshift({t:Math.floor(S.age),l,m});if(S.bq.length>40)S.bq.pop()};
 const tier=L=>Math.min(9,Math.floor(dist(L,LOC.coc)/230));
 let seen=(()=>{try{return(localStorage.getItem('vkttb')||'').split(',').filter(x=>x)}catch(e){return[]}})();
@@ -800,12 +800,12 @@ function karma(t){if(/^(Đoạt|Bắt về bán|Thu lấy túi|Cướp)/.test(t)
 function arrive(B){if(B.mc){S.mn=Math.min(100,S.mn+B.mc*4*DIF.pen);S.pend=(S.pend||[]).concat(['Ma khí tà phái bao phủ nơi này (ma chủng cấp '+B.mc+'): ma niệm trỗi dậy.'])}}
 function manie(n){S.mn=Math.min(100,Math.max(0,(S.mn||0)+n*(.05*DIF.pen+(S.vhp?.3:0)+(S.thi?.15:0)+Math.min(.3,(S.hon||0)*.01)+(S.th&&S.th.ma?.15:0)+maT())));
   if(S.mn>=70&&n>0&&Math.random()<Math.min(.8,.12*n+.08)){S.tu=Math.floor(S.tu*(S.mn>=90?.75:.9));S.pend=(S.pend||[]).concat([tamMaLine()])}}
-const chTxt=()=>((S.sub||0)<4?'Tiểu đột phá '+Math.round(subChance()*100)+'%':'Đột phá cảnh giới '+Math.round(chanceNow()*100)+'%')+' · Ma niệm '+Math.round(S.mn||0);
+const chTxt=()=>((S.sub||0)<mxSub()?'Tiểu đột phá '+Math.round(subChance()*100)+'%':'Đột phá cảnh giới '+Math.round(chanceNow()*100)+'%')+' · Ma niệm '+Math.round(S.mn||0);
 let SET={snd:1,vib:1,fz:.9};try{Object.assign(SET,JSON.parse(localStorage.getItem('vkts')))}catch(e){}
 const FZ=[['Nhỏ',.8],['Vừa',.9],['Lớn',1.05],['Rất lớn',1.2]];const applyFz=()=>document.documentElement.style.setProperty('--fz',String(SET.fz||.9));applyFz();
 const saveSet=()=>{try{localStorage.setItem('vkts',JSON.stringify(SET))}catch(e){}};
 let AC;function tok(){if(!SET.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='triangle';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(190,t+.1);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(AC.destination);o.start();o.stop(t+.18)}catch(e){}}
-function openSet(){const o=h('div','ovl'),b=h('div','bx');o.append(b);const draw=()=>b.replaceChildren(h('h3',null,'⚙ Cài đặt'),h('button',SET.snd?'p':null,'Âm thanh: '+(SET.snd?'BẬT':'TẮT'),()=>{SET.snd=SET.snd?0:1;saveSet();tok();draw()}),h('button',SET.vib?'p':null,'Rung: '+(SET.vib?'BẬT':'TẮT'),()=>{SET.vib=SET.vib?0:1;saveSet();if(SET.vib&&navigator.vibrate)navigator.vibrate(30);draw()}),h('div','det','Cỡ chữ'),(()=>{const r=h('div',null);r.id='fzrow';FZ.forEach(([n,v])=>r.append(h('button',Math.abs((SET.fz||.9)-v)<.01?'p':null,n,()=>{SET.fz=v;saveSet();applyFz();draw()})));return r})(),h('button',null,'Thu / Nạp',()=>{o.remove();thuNap()}),h('button',null,'Nhật ký cập nhật',()=>{o.remove();showLog(true)}),h('button',null,'Tán công (tự kết thúc kiếp này)',()=>{o.remove();tanCong()},mode==='dead'),h('button',null,'Đóng',()=>o.remove()));draw();document.body.append(o)}
+function openSet(){const o=h('div','ovl'),b=h('div','bx');o.append(b);const draw=()=>b.replaceChildren(h('h3',null,'⚙ Cài đặt'),h('button',SET.snd?'p':null,'Âm thanh: '+(SET.snd?'BẬT':'TẮT'),()=>{SET.snd=SET.snd?0:1;saveSet();tok();draw()}),h('button',SET.vib?'p':null,'Rung: '+(SET.vib?'BẬT':'TẮT'),()=>{SET.vib=SET.vib?0:1;saveSet();if(SET.vib&&navigator.vibrate)navigator.vibrate(30);draw()}),h('div','det','Giao diện ngày / đêm'),(()=>{const r=h('div',null);[['Sáng','day'],['Tối','night'],['Theo hệ thống','sys']].forEach(([n,v])=>r.append(h('button',(SET.thm||'sys')===v?'p':null,n,()=>{SET.thm=v;saveSet();applyTheme();draw()})));return r})(),h('div','det','Cỡ chữ'),(()=>{const r=h('div',null);r.id='fzrow';FZ.forEach(([n,v])=>r.append(h('button',Math.abs((SET.fz||.9)-v)<.01?'p':null,n,()=>{SET.fz=v;saveSet();applyFz();draw()})));return r})(),h('button',null,'Thu / Nạp',()=>{o.remove();thuNap()}),h('button',null,'Nhật ký cập nhật',()=>{o.remove();showLog(true)}),h('button',null,'Tán công (tự kết thúc kiếp này)',()=>{o.remove();tanCong()},mode==='dead'),h('button',null,'Đóng',()=>o.remove()));draw();document.body.append(o)}
 $('#cfg').onclick=openSet;
 TABS.push(['tb','慈','Từ bi']);
 function fl(w,t,i){const e=h('span','fl',t);e.style.setProperty('--x',(i?30:-50)+Math.round(Math.random()*30)+'px');w.append(e);setTimeout(()=>e.remove(),1000)}
@@ -940,8 +940,8 @@ TABS.push(['hd','穴','Huyệt']);
 .pt-tuong{pointer-events:none}</style>
 <script>
 /* Đọa Tiên · Thu/Nạp + Nhật ký cập nhật + Tự động cập nhật. Nạp SAU script game. */
-const VERSION='3.5.0';
-const LOGS=[['3.5.0','Đan đạo, dị hỏa & Đại Đan Lư',[
+const VERSION='3.6.0';
+const LOGS=[['3.6.0','Tu luyện thời gian thực, động phủ & ngày đêm',['Bỏ cảnh Viên mãn. Mỗi cảnh giới còn Sơ, Trung, Hậu kì và Đại viên mãn. Phàm Nhân đi qua Luyện Bì, Luyện Cốt, Luyện Huyết rồi lên Luyện Khí.','Tu luyện chạy theo thời gian thực, tắt game vẫn tu (tối đa 8 giờ). Ban đêm linh khí dày hơn, tu nhanh hơn.','Di chuyển: tu vi chỉ tăng 0,09 mỗi giây cho tới khi tới nơi.','Rừng và Núi cũng có động phủ (linh khí riêng). Động phủ có sẵn Đại Đan Lư, không cần mua.','Đột phá ngay trong lúc bế quan ở tab Động phủ.','Cài đặt thêm giao diện Sáng / Tối / Theo hệ thống.']],['3.5.0','Đan đạo, dị hỏa & Đại Đan Lư',[
 'ĐAN ĐẠO RIÊNG: luyện đan có 10 đại cảnh giới riêng, không tiểu cảnh giới: Luyện Đan Sư Nhất Tầng đến Cửu Tầng, rồi Đan Vương. Mỗi lần luyện được 1-7 tu vi đan đạo (thành công 4-7, thất bại 1-3). Trần đan đạo theo tu vi: Kết Đan tới Nhị Tầng, Nguyên Anh tới Tứ Tầng, Hóa Thần Ngũ Tầng, Luyện Hư Thất Tầng, Hợp Thể Bát Tầng, Đại Thừa Cửu Tầng, Độ Kiếp mới thành Đan Vương.',
 'LUYỆN THEO LÔ: dưới Kết Đan luyện từng viên một; từ Kết Đan mới luyện được lô 5 viên, tốn gấp 5 lần tài nguyên và phí. Cần có đan lư. Mỗi mẻ đan mất 2 phút thực. Kết quả định sẵn khi bắt đầu, tắt game rồi mở lại vẫn thu đan được.',
 'ĐẠI ĐAN LƯ: mua 10.000 linh thạch, đặt ở động phủ (Cốc hoặc Động Phủ). Có 4 ô phụ liệu, phát huy trọn dị hỏa. Muốn dùng phải đứng ở nơi đặt lò, có thể dời về động phủ khác với 1 năm. Tiểu Đan Lư là pháp bảo mang theo người, có 2 ô phụ liệu và chỉ phát huy 60% dị hỏa (bán ở chợ pháp khí).',
@@ -973,14 +973,14 @@ const LOGS=[['3.5.0','Đan đạo, dị hỏa & Đại Đan Lư',[
 'CỠ CHỮ: ⚙ Cài đặt › Cỡ chữ (Nhỏ, Vừa, Lớn, Rất lớn).',
 'TỰ ĐỘNG CẬP NHẬT: khi mở game, bản lưu cũ tự được vá cho khớp bản mới và nhật ký này tự hiện một lần. Nếu game đặt trên web, game tự kiểm tra bản mới và báo bạn tải lại.']]];
 const _vk=()=>{try{return localStorage.getItem('vkver')}catch(e){return null}};
-function migrate(){if(typeof S==='undefined'||!S)return;if(S.sub==null){let sb=0,tu=S.tu||0;const full=gain(S.r)*30;while(sb<4&&tu>=full*SUBW[sb]){tu-=full*SUBW[sb];sb++}S.sub=sb;S.tu=Math.round(tu)}S.hd=S.hd||{};S.eq=S.eq||{};S.gear=S.gear||[]}
+function migrate(){if(typeof S==='undefined'||!S)return;if(S.sub==null){let sb=0,tu=S.tu||0;const full=gain(S.r)*30;while(sb<(S.r===0?2:3)&&tu>=full*SUBW[sb]){tu-=full*SUBW[sb];sb++}S.sub=sb;S.tu=Math.round(tu)}S.hd=S.hd||{};S.eq=S.eq||{};S.gear=S.gear||[]}
 function showLog(all){const o=h('div','ovl'),b=h('div','bx');b.style.cssText='max-height:82vh;overflow-y:auto';b.append(h('h3',null,'📜 Cập nhật v'+VERSION));
  (all===true?LOGS:LOGS.slice(0,1)).forEach(l=>{b.append(h('b',null,'v'+l[0]+' · '+l[1]));l[2].forEach(t=>b.append(h('div','det','• '+t)))});
  if(all!==true&&LOGS.length>1)b.append(h('button',null,'Xem các bản trước',()=>{o.remove();showLog(true)}));
  b.append(h('button','p','Đã hiểu',()=>o.remove()));o.append(b);document.body.append(o)}
 const SLK=i=>'vkslot'+i,LSK=['vktt','vkttl','vkttb'];
 function snapshot(){if(typeof S==='undefined'||!S)return null;const mc={};Object.keys(LOC).forEach(k=>mc[k]=LOC[k].mc||0);const ls={};LSK.forEach(k=>{try{ls[k]=localStorage.getItem(k)}catch(e){}});
- return{v:VERSION,t:Date.now(),name:'Kiếp '+(S.kiep||1)+' · '+R[S.r]+' '+SUB[S.sub||0]+' · '+Math.floor(S.age)+' tuổi',S:S,mc:mc,ls:ls}}
+ return{v:VERSION,t:Date.now(),name:'Kiếp '+(S.kiep||1)+' · '+R[S.r]+' '+subN()+' · '+Math.floor(S.age)+' tuổi',S:S,mc:mc,ls:ls}}
 function applySnap(o){if(!o||!o.S)return false;S=o.S;LOC=genWorld(S.seed);mapPos.center=true;Object.keys(o.mc||{}).forEach(k=>{if(LOC[k])LOC[k].mc=o.mc[k]});
  Object.keys(o.ls||{}).forEach(k=>{try{if(o.ls[k]!=null)localStorage.setItem(k,o.ls[k])}catch(e){}});
  try{codex=(localStorage.getItem('vkttl')||'').split(',').filter(x=>x!=='').map(Number);seen=(localStorage.getItem('vkttb')||'').split(',').filter(x=>x)}catch(e){}
@@ -1135,7 +1135,7 @@ const fLoc=f=>f.w.map(t=>TN[t]).join(', ');
 
 /* ---------- Đan lư ---------- */
 function cauld(){const own=S.gear||[],eq=S.eq||{},has=id=>own.includes(id)||Object.values(eq).includes(id);
- if(S.dl&&S.dl.loc===S.loc)return{k:'big',n:'Đại Đan Lư',slots:4,p:.12,v:.06,fe:1};
+ if(isDP())return{k:'big',n:'Đại Đan Lư',slots:4,p:.12,v:.06,fe:1};
  if(has('dlu'))return{k:'small',n:'Tiểu Đan Lư',slots:2,p:.05,v:.01,fe:.6};
  if(has('dd'))return{k:'dd',n:'Đan Đỉnh',slots:1,p:.03,v:0,fe:.5};
  return null}
@@ -1355,9 +1355,7 @@ function tDN(a){
   g.append(h('div','det dlc','Chạm vào ngọn lửa trong lò để đổi lửa.\nLò: '+(c?c.n+' · '+c.slots+' ô phụ liệu':'chưa có lò dùng được')+' · Lửa: '+f.n));
   g.append(h('div','det dlc',fdesc(f)+(c&&c.fe<1&&f.id!=='pham'?' (lò nhỏ chỉ phát huy '+Math.round(c.fe*100)+'% dị hỏa)':'')));
   g.append(h('button','w',S.r>=3?(dnBatch?'Luyện theo lô: 5 viên (tài nguyên ×5) · chạm để đổi':'Luyện từng viên: 1 viên · chạm để đổi sang lô 5 viên'):'Chưa tới Kết Đan: chỉ luyện từng viên một',()=>{dnBatch=!dnBatch;render()},S.r<3||!!run));
-  if(!S.dl){g.append(h('div','det','Đại Đan Lư (như trong ảnh) đặt tại động phủ: 4 ô phụ liệu, phát huy trọn dị hỏa, đan vân dễ hơn.'),h('button','p w','Mua Đại Đan Lư · 10.000 linh thạch',buyDL,!(isDP()&&S.st>=10000)));
-    if(!isDP())g.append(h('div','det','Cần đứng ở động phủ (hoặc Cốc khởi đầu) để đặt lò.'))}
-  else if(S.dl.loc!==S.loc){g.append(h('div','det','Đại Đan Lư đang đặt ở '+LOC[S.dl.loc].n+'.'));if(isDP())g.append(h('button','w','Dời Đại Đan Lư về đây (1 năm)',moveDL,!!S.brew))}
+  g.append(h('div','det',isDP()?'Động phủ này có sẵn Đại Đan Lư: mở đỉnh luyện đan ngay, không cần mua.':'Cần đứng ở động phủ (Cốc, Động Phủ, Rừng, Núi) để dùng Đại Đan Lư.'));
   a.append(g);
   /* 3. tiến trình */
   if(b){const p=h('div','card pan');p.append(h('div','ttl','ĐANG LUYỆN · '+RCP[b.id].n.toUpperCase()),h('div','det','Dùng '+FIRE[b.fire].n+'.'));
@@ -1408,5 +1406,39 @@ TABS.push(['dn','丹','Luyện đan']);
 {const _rd=render;render=function(){const r=_rd.apply(this,arguments);try{fxDraw()}catch(e){}return r}}
 </script>
 
+
+<script>
+/* ===== v3.6: tu luyện thời gian thực, ngày đêm, động phủ ===== */
+const applyTheme=()=>{const t=SET.thm||'sys',e=document.documentElement;if(t==='day')e.setAttribute('data-theme','light');else if(t==='night')e.setAttribute('data-theme','dark');else e.removeAttribute('data-theme')};applyTheme();
+const isNight=()=>{const h=new Date().getHours();return h>=18||h<6};
+const _gw=genWorld;genWorld=function(sd){const L=_gw(sd),r=rng(sd^0x5bd1);Object.keys(L).forEach(k=>{const l=L[k];if(['rung','son','dong'].includes(l.t)&&l.lk==null)l.lk=+(.6+r()*1.6).toFixed(1)});return L};
+Object.assign(USE,{rung:'Săn Trúc Lâm Yêu. Có động phủ bế quan.',son:'Hái linh thảo. Có động phủ bế quan.'});
+const CU_CAP=8*3600;
+function cuRate(){if(S.mv&&Date.now()<S.mv)return .09;
+  const lk=isDP()?(LOC[S.loc].lk||1):1;
+  return gain(S.r)*(1+S.sp.ngo/50+kmSum('tu')+bonus('tu'))*decM('tu')*(DIF.tu||1)*lk*(isNight()?1.25:1)/60}
+function cuTick(){if(!S||mode==='dead'||!LOC||!LOC[S.loc])return;const n=Date.now();
+  if(!S.ct){S.ct=n;return}
+  let dt=Math.min(CU_CAP,Math.max(0,(n-S.ct)/1000));S.ct=n;if(dt<=0)return;
+  if(S.bn)S.bn=null;
+  if(hasFx('tam_ma'))return;
+  let g=0;if(S.mv&&n>S.mv){const a=Math.max(0,Math.min(dt,(S.mv-(n-dt*1000))/1000));g+=.09*a;dt-=a;S.mv=null}
+  else if(S.mv&&n<=S.mv){g=.09*dt;dt=0}
+  g+=cuRate()*dt;
+  const nd=need(S.r);if(S.tu<nd*1.5)S.tu=Math.min(S.tu+g,nd*1.5);
+  try{$('#tubar').style.width=Math.min(100,S.tu/nd*100)+'%';$('#tu').textContent='Tu vi '+f1(S.tu)+' / '+fmt(nd)}catch(e){}
+  const i=$('#cuInfo');if(i)i.textContent=(isNight()?'🌙 Đêm':'☀ Ngày')+' · tu '+f1(cuRate())+'/giây'+(S.mv&&n<S.mv?' · đang di chuyển':'')}
+(function(){const e=document.createElement('div');e.id='cuInfo';e.className='row';const r=$('#tu')&&$('#tu').parentNode;if(r)r.after(e)})();
+setInterval(cuTick,1000);
+let _lc=0;setInterval(()=>{if(S&&++_lc%15===0&&typeof autoSave==='function')autoSave(true)},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)cuTick()});
+const _as=applySnap;applySnap=function(x){const r=_as(x);if(r!==false&&S){S.sub=Math.min(S.sub||0,mxSub());S.bn=null;S.mv=null;cuTick();render()}return r};
+const _go=go;go=function(k){const a=S.loc,A=LOC[a],B=LOC[k];_go(k);if(S.loc!==a&&A&&B){const d=Math.round(dist(A,B)/(10*spd()))+1;S.mv=Date.now()+Math.min(120,3+d)*1000}};
+const btBtn=()=>h('button','p w',(S.sub||0)<mxSub()?'Đột phá → '+subN(1):'Đột phá cảnh giới',breakthrough);
+function tBag(a){bagView(a,x=>{x.append(h('div','det dlc','Đang ngồi thiền: tu vi tự tăng theo thời gian, tắt game vẫn tu. Ban đêm tu nhanh hơn. Di chuyển thì chỉ tăng 0,09 mỗi giây.'),btBtn())})}
+function tDP(a){const L=LOC[S.loc],lk=L.lk||1,c=h('div','card pan');
+  c.append(h('div','ttl','ĐỘNG PHỦ · '+L.n.toUpperCase()),h('div','det','Linh khí động phủ ×'+lk+(isNight()?' · đêm: thêm ×1,25':'')+'. Bế quan tại đây tu vi tăng '+f1(cuRate())+' mỗi giây, tắt game vẫn tu.'),h('div','det','Đột phá ngay trong lúc bế quan:'),btBtn());
+  const lg=h('div','card pan');lg.append(h('div','ttl','NHẬT KÝ BẾ QUAN'));if(!S.bq.length)lg.append(h('div','det','Chưa có gì xảy ra.'));S.bq.slice(0,14).forEach(x=>{const r=h('div','logrow');r.append(h('b',null,'Tuổi '+x.t+(x.m?' · bỏ lỡ':'')),h('div',null,x.l));lg.append(r)});a.append(c,lg)}
+</script>
 </body>
 </html>
