@@ -160,6 +160,7 @@ html,body{color:#2a2420}
     <div class="row"><span id="age"></span><span id="st"></span></div>
     <div class="bar"><i id="tubar"></i></div>
     <div class="row"><span id="tu"></span><span id="chance"></span></div>
+    <div id="bnw" style="display:none"><div class="bar"><i id="bnbar" style="background:#6b5b95"></i></div><div class="row"><span id="bn"></span></div></div>
   </div>
   <div class="card" id="story"><div id="txt"></div><div id="hint"></div></div>
   <div id="acts"></div>
@@ -200,6 +201,7 @@ setTimeout(_showSplash,2000);
 <script>
 const R=['Phàm Nhân','Luyện Khí','Trúc Cơ','Kết Đan','Nguyên Anh','Hóa Thần','Luyện Hư','Hợp Thể','Đại Thừa','Độ Kiếp'];
 const THO=[70,120,280,600,1300,2800,5000,10000,22000,55000];
+const f1=x=>(Math.round(x*10)/10).toLocaleString('vi-VN',{maximumFractionDigits:1});
 const SUB=['Sơ kì','Trung kì','Hậu kì','Viên mãn','Đại viên mãn'],SUBW=[.12,.16,.2,.24,.28];
 const gain=r=>Math.round(10*Math.pow(2.6,r)),need=r=>Math.round(gain(r)*30*(typeof S!=='undefined'&&S&&r===S.r?SUBW[S.sub||0]:1));
 const BASE=[.9,.75,.55,.4,.25,.15,.1,.06,.04,.02];
@@ -241,21 +243,33 @@ function newLife0(k){S={seed:(Date.now()+k*7919)%1000000007,vis:['coc'],bc:{},ki
 
 function cultivate(n){
   if(aging(n))return;
-  const g=Math.round(gain(S.r)*n*(n>1?.9:1)*(DIF.tu||1)*(1+S.sp.ngo/50+kmSum('tu')+bonus('tu'))*decM('tu')*rnd(.85,1.15));S.tu=Math.min(S.tu+g,need(S.r)*1.5);
-  say([pick(['Ngươi ngồi xếp bằng dưới gốc trúc, hít thở theo nhịp gió.','Linh khí quanh động phủ chậm rãi chảy vào đan điền.','Đêm qua trăng sáng, khẩu quyết vận chuyển trọn một chu thiên.']),
-   n+' năm trôi qua. Tu vi +'+fmt(g)+'.'])}
+  if(S.bf==null)S.bf=ri(4,10);
+  const was=!!S.bn;let normal=n,stuck=0,hit=false,freed=false;
+  if(was){normal=0;stuck=n}
+  else{for(let y=1;y<=n;y++){S.bf--;if(S.bf<=0&&Math.random()<.2){normal=y;stuck=n-y;S.bn={p:0,m:ri(6,10)+S.r};hit=true;break}}}
+  const g=Math.round(gain(S.r)*normal*(normal>1?.9:1)*(DIF.tu||1)*(1+S.sp.ngo/50+kmSum('tu')+bonus('tu'))*decM('tu')*rnd(.85,1.15));
+  const sg=Math.round(stuck*.1*10)/10;
+  S.tu=Math.min(S.tu+g+sg,need(S.r)*1.5);
+  if(S.bn&&stuck>0){S.bn.p+=Math.max(1,Math.round(stuck*(stuck>1?.4:1)));if(S.bn.p>=S.bn.m){S.bn=null;S.bf=ri(8,16);freed=true}}
+  const L=[pick(['Ngươi ngồi xếp bằng dưới gốc trúc, hít thở theo nhịp gió.','Linh khí quanh động phủ chậm rãi chảy vào đan điền.','Đêm qua trăng sáng, khẩu quyết vận chuyển trọn một chu thiên.'])];
+  if(was){L[0]='Ngươi vẫn ngồi thiền giữa bình cảnh, linh khí như nước đọng, vận mãi không thông.';L.push(n+' năm trôi qua. Tu vi chỉ +'+f1(sg)+'.')}
+  else if(hit){if(normal>0)L.push(normal+' năm đầu thuận lợi. Tu vi +'+fmt(g)+'.');L.push('Bỗng linh khí trì trệ, đan điền như bị chặn lại. Ngươi gặp bình cảnh!');if(stuck>0)L.push(stuck+' năm còn lại tu vi chỉ +'+f1(sg)+'.')}
+  else L.push(n+' năm trôi qua. Tu vi +'+fmt(g)+'.');
+  if(S.bn)L.push('Lặp lại tu luyện để phá bình cảnh ('+S.bn.p+'/'+S.bn.m+'). Trong bình cảnh mỗi năm chỉ tăng 0,1 tu vi.');
+  if(freed)L.push('Bình cảnh vỡ tan. Ngươi có thể tu luyện bình thường trở lại.');
+  say(L)}
 function breakthrough(){
   const nd=need(S.r),sb=S.sub||0;
   if(S.tu<nd){say(['Tu vi chưa đủ, cưỡng ép đột phá chỉ chuốc họa.','Cần '+fmt(nd)+' tu vi, hiện có '+fmt(S.tu)+'.']);return}
   if(sb<4){
-    if(Math.random()<subChance()){S.tu=Math.max(0,S.tu-nd);S.sub=sb+1;
+    if(Math.random()<subChance()){S.tu=Math.max(0,S.tu-nd);S.sub=sb+1;S.bn=null;
       say(['Linh lực lắng xuống rồi dâng cao, bình cảnh nhỏ tan đi.','Ngươi đạt '+R[S.r]+' '+SUB[S.sub]+'. Thọ nguyên nay là '+fmt(tho())+' năm.'])}
     else{S.tu=Math.floor(S.tu*.9);say(['Linh lực xung lên rồi tụt xuống, kinh mạch đau nhói.','Đột phá tiểu cảnh giới thất bại, hao một phần mười tu vi, mất một năm điều tức.'],()=>{aging(1)})}
     return}
   const ok=Math.random()<chanceNow();S.bonus=0;
   if(ok){
     if(S.r===9){say(['Lôi kiếp chín đạo giáng xuống, ngươi đứng yên giữa ánh sét.','Mây tan, một cánh cổng sáng mở ra trên trời cao.','Ngươi phi thăng. Hết một kiếp tu tiên.'],()=>{S.asc=1;mode='dead'});return}
-    S.r++;S.tu=0;S.sub=0;
+    S.r++;S.tu=0;S.sub=0;S.bn=null;
     say(['Linh lực cuộn sôi, bình cảnh vỡ tan.','Ngươi đột phá, đạt cảnh giới '+R[S.r]+'. Thọ nguyên nay là '+fmt(tho())+' năm.'])
   }else{
     S.tu=Math.floor(S.tu*.6);
@@ -329,7 +343,7 @@ function nav(){const n=$('#nav');n.replaceChildren();n.className=mode==='idle'?'
 function render(){
   $('#kiep').textContent='['+DIF.n+'] Kiếp '+S.kiep+' · '+LOC[S.loc].n;$('#realm').textContent=R[S.r]+' · '+SUB[S.sub||0];
   $('#age').textContent='Linh căn '+S.ele+' · Tuổi '+Math.floor(S.age)+' / Thọ '+fmt(tho());{const e=$('#st');e.textContent='';const w=document.createElement('span');w.className='ltw';const im=document.createElement('img');im.src=LT_IMG;im.className='lt';im.alt='';w.append(im);e.append(w,'Linh thạch '+fmt(S.st)+(S.dec&&S.age<S.dec.until?' · ⚠ '+S.dec.n:''))}
-  const nd=need(S.r);$('#tubar').style.width=Math.min(100,S.tu/nd*100)+'%';$('#tu').textContent='Tu vi '+fmt(S.tu)+' / '+fmt(nd);
+  const nd=need(S.r);$('#tubar').style.width=Math.min(100,S.tu/nd*100)+'%';$('#tu').textContent='Tu vi '+f1(S.tu)+' / '+fmt(nd);{const bw=$('#bnw');if(S.bn){bw.style.display='';$('#bnbar').style.width=Math.min(100,S.bn.p/S.bn.m*100)+'%';$('#bn').textContent='Bình cảnh '+S.bn.p+'/'+S.bn.m}else bw.style.display='none'}
   $('#chance').textContent=chTxt();
   const st=$('#story');st.className='card'+(mode==='story'?'':' dim');
   $('#txt').textContent=mode==='story'?q[0]:(last||'');
@@ -774,15 +788,15 @@ function openSet(){const o=h('div','ovl'),b=h('div','bx');o.append(b);const draw
 $('#cfg').onclick=openSet;
 TABS.push(['tb','慈','Từ bi']);
 function fl(w,t,i){const e=h('span','fl',t);e.style.setProperty('--x',(i?30:-50)+Math.round(Math.random()*30)+'px');w.append(e);setTimeout(()=>e.remove(),1000)}
-function knock(w,bt,upd){if(SET.vib&&navigator.vibrate)navigator.vibrate(18);tok();bt.style.transform='scale(.92) rotate(-3deg)';setTimeout(()=>bt.style.transform='',90);
-  S.mn=Math.max(0,S.mn-1);S.cn++;if(S.cn%10===0)S.cd++;fl(w,'度 Độ');fl(w,'−1 Ma niệm',1);const L=LOC[S.loc];upd();
+function knock(w,bt,upd){if(SET.vib&&navigator.vibrate)navigator.vibrate(18);tok();bt.style.transform='scale(.92) rotate(-3deg)';setTimeout(()=>bt.style.transform='',90);{const d=bt.querySelector('.dui');if(d){d.style.transform='rotate(-30deg)';setTimeout(()=>d.style.transform='',90)}}
+  S.mn=Math.max(0,S.mn-.1);S.cn++;if(S.cn%10===0)S.cd++;fl(w,'度 Độ');const L=LOC[S.loc];upd();
   if(L.mc){S.mk[S.loc]=(S.mk[S.loc]||0)+1;if(S.mk[S.loc]>=L.mc*40){const m=L.mc;L.mc=0;S.mk[S.loc]=0;S.cd+=10*m;say(['Ma chủng nơi đây tan biến trong tiếng kinh.','Công đức +'+10*m+'.']);return}}
   if(S.cn%60===0)aging(.5)}
 function tTB(a){const L0=LOC[S.loc],c=h('div','card pan');c.append(h('div','ttl','TỪ BI · 慈悲 · Công đức '+S.cd),h('div','det','Gõ mõ tụng kinh để độ hóa ma niệm và ma chủng tà phái. Làm việc thiện tăng công đức, làm ác ma niệm nổi lên; từ 70 trở lên sẽ bị tâm ma quấy rầy.'));
   const mb=h('div','bar'),mi=h('i'),mt=h('div','det');mb.append(mi);c.append(mb,mt);
   const upd=()=>{mi.style.width=S.mn+'%';mi.style.background=S.mn>=70?'var(--red)':'';mt.textContent='Ma niệm '+Math.round(S.mn)+' / 100'+(S.mn>=70?' · tâm ma đang quấy rầy':'')+(L0.mc?' · tiến độ độ hóa '+(S.mk[S.loc]||0)+'/'+L0.mc*40:'');$('#chance').textContent=chTxt()};upd();
   const m=h('div','card pan'),w=h('div');w.style.cssText='position:relative;display:flex;justify-content:center;padding:8px 0;min-height:170px';
-  const bt=h('button');bt.style.cssText='background:none;border:0;padding:0;transition:transform .08s';bt.innerHTML='<svg viewBox="0 0 120 100" width="160" height="133"><ellipse cx="60" cy="60" rx="46" ry="34" fill="#8a4f24"/><ellipse cx="60" cy="52" rx="46" ry="34" fill="#c27c3d"/><path d="M22 54 Q60 66 98 54" stroke="#5a3115" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="46" cy="38" rx="14" ry="6" fill="#e3a964" opacity=".6"/></svg>';bt.onclick=()=>knock(w,bt,upd);w.append(bt);m.append(w,h('div','det','Chạm vào mõ để tụng kinh. '+(L0.mc?'Nơi này có ma chủng cấp '+L0.mc+'.':'Nơi này không có ma chủng.')));
+  const bt=h('button');bt.style.cssText='background:none;border:0;padding:0;transition:transform .08s';bt.innerHTML='<svg viewBox="0 0 120 100" width="160" height="133"><ellipse cx="60" cy="60" rx="46" ry="34" fill="#8a4f24"/><ellipse cx="60" cy="52" rx="46" ry="34" fill="#c27c3d"/><path d="M22 54 Q60 66 98 54" stroke="#5a3115" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="46" cy="38" rx="14" ry="6" fill="#e3a964" opacity=".6"/><g class="dui" style="transform-origin:106px 14px;transition:transform .08s"><line x1="106" y1="14" x2="76" y2="40" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/><circle cx="74" cy="42" r="8" fill="#9b6a3a" stroke="#5a3115" stroke-width="2"/></g></svg>';bt.onclick=()=>knock(w,bt,upd);w.append(bt);m.append(w,h('div','det','Chạm vào mõ để tụng kinh. '+(L0.mc?'Nơi này có ma chủng cấp '+L0.mc+'.':'Nơi này không có ma chủng.')));
   m.append(h('button','w','Hồi hướng công đức (20): ma niệm −25',()=>{S.cd-=20;S.mn=Math.max(0,S.mn-25);render()},S.cd<20));
   const l=h('div','card pan');l.append(h('div','ttl','MA CHỦNG TÀ PHÁI TRÊN BẢN ĐỒ (魔)'));const inf=known(S.vis).filter(k=>LOC[k].mc).sort((x,y)=>dist(LOC[S.loc],LOC[x])-dist(LOC[S.loc],LOC[y])).slice(0,8);
   if(!inf.length)l.append(h('div','det','Vùng đã biết chưa thấy ma chủng. Khám phá thêm bản đồ.'));
@@ -905,8 +919,11 @@ TABS.push(['hd','穴','Huyệt']);
 .pt-tuong{pointer-events:none}</style>
 <script>
 /* Đọa Tiên · Thu/Nạp + Nhật ký cập nhật + Tự động cập nhật. Nạp SAU script game. */
-const VERSION='3.2.0';
-const LOGS=[['3.2.0','Tiểu cảnh giới & cân bằng',[
+const VERSION='3.3.0';
+const LOGS=[['3.3.0','Bình cảnh & gõ mõ',[
+'BÌNH CẢNH: khi tu luyện có thể gặp bình cảnh. Lúc này hiện thanh Bình cảnh x/y và mỗi năm tu luyện chỉ tăng 0,1 tu vi. Tu luyện lặp lại đến khi đầy thanh để phá bình cảnh (bế quan nhiều năm phá chậm hơn tu từng năm). Đột phá thành công cũng phá được bình cảnh.',
+'GÕ MÕ: mỗi lần gõ chỉ giảm 0,1 ma niệm (trước là 1). Khi gõ chỉ hiện chữ 度, không hiện số ma niệm. Mõ có thêm cây dùi gõ.']],
+['3.2.0','Tiểu cảnh giới & cân bằng',[
 'LƯU GAME: sửa lỗi nút Tiếp tục bị quay về màn chọn độ khó. Thoát app rồi mở lại vẫn giữ nguyên nhân vật.',
 'TIỂU CẢNH GIỚI: mỗi cảnh giới có 5 bậc: Sơ kì, Trung kì, Hậu kì, Viên mãn, Đại viên mãn. Lên bậc nhỏ gần như chắc chắn, chỉ ở Đại viên mãn mới phải đột phá cảnh giới lớn. Mỗi bậc cộng thêm thọ nguyên và sức chiến.',
 'TU LUYỆN CHẬM HƠN: cần nhiều tu vi hơn để đột phá. Bế quan 10 năm kém hiệu quả hơn tu từng năm. Thám hiểm, cơ duyên và Tàng Kinh Các cho ít tu vi hơn.',
@@ -926,6 +943,13 @@ function showLog(all){const o=h('div','ovl'),b=h('div','bx');b.style.cssText='ma
  (all===true?LOGS:LOGS.slice(0,1)).forEach(l=>{b.append(h('b',null,'v'+l[0]+' · '+l[1]));l[2].forEach(t=>b.append(h('div','det','• '+t)))});
  if(all!==true&&LOGS.length>1)b.append(h('button',null,'Xem các bản trước',()=>{o.remove();showLog(true)}));
  b.append(h('button','p','Đã hiểu',()=>o.remove()));o.append(b);document.body.append(o)}
+const SLK=i=>'vkslot'+i,LSK=['vktt','vkttl','vkttb'];
+function snapshot(){if(typeof S==='undefined'||!S)return null;const mc={};Object.keys(LOC).forEach(k=>mc[k]=LOC[k].mc||0);const ls={};LSK.forEach(k=>{try{ls[k]=localStorage.getItem(k)}catch(e){}});
+ return{v:VERSION,t:Date.now(),name:'Kiếp '+(S.kiep||1)+' · '+R[S.r]+' '+SUB[S.sub||0]+' · '+Math.floor(S.age)+' tuổi',S:S,mc:mc,ls:ls}}
+function applySnap(o){if(!o||!o.S)return false;S=o.S;LOC=genWorld(S.seed);mapPos.center=true;Object.keys(o.mc||{}).forEach(k=>{if(LOC[k])LOC[k].mc=o.mc[k]});
+ Object.keys(o.ls||{}).forEach(k=>{try{if(o.ls[k]!=null)localStorage.setItem(k,o.ls[k])}catch(e){}});
+ try{codex=(localStorage.getItem('vkttl')||'').split(',').filter(x=>x!=='').map(Number);seen=(localStorage.getItem('vkttb')||'').split(',').filter(x=>x)}catch(e){}
+ mode='idle';view='main';sel='';tab='bag';q=[];choices=[];after=null;note='';migrate();render();return true}
 function thuNap(){const o=h('div','ovl'),b=h('div','bx');o.append(b);let msg='';
  const draw=()=>{b.replaceChildren(h('h3',null,'💾 Thu / Nạp'));
   for(let i=1;i<=3;i++){let d=null;try{d=JSON.parse(localStorage.getItem(SLK(i)))}catch(e){}
