@@ -167,11 +167,35 @@ html,body{color:#2a2420}
 <nav id="nav"></nav>
   <script src="man-hinh-cho.js"></script>
 <script>
-ManHinhCho.show({
-  hasSave:()=>{try{return localStorage.getItem('vk_auto')!==null}catch(e){return false}},
-  onStart(){showDiff()},
-  onContinue(){try{const a=JSON.parse(localStorage.getItem('vk_auto'));DIF=DIFS.find(d=>d.id===a.dif)||DIFS[1];kiepMax=a.km||1;if(!applySnap(a.s))showDiff()}catch(e){showDiff()}}
-});
+/* ===== Kho lưu bền: localStorage + IndexedDB (dự phòng) ===== */
+const VKStore=(()=>{
+  const mem={},lastIdb={};let idbp=null,warned=false;
+  const idb=()=>idbp||(idbp=new Promise((res,rej)=>{try{const r=indexedDB.open('doa-tien-vk',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+  const idbPut=(k,v)=>idb().then(db=>new Promise(res=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=tx.onerror=tx.onabort=()=>res()})).catch(()=>{});
+  const idbGet=k=>idb().then(db=>new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result==null?null:q.result);q.onerror=()=>res(null)})).catch(()=>null);
+  const lget=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  const lset=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+  const toast=m=>{try{const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#7a1c1c;color:#fff;padding:10px 12px;border-radius:8px;font:14px sans-serif';d.onclick=()=>d.remove();document.body.append(d);setTimeout(()=>d.remove(),12000)}catch(e){}};
+  const KEYS=['vk_auto','vk_auto2'];
+  const ready=Promise.all(KEYS.map(async k=>{let v=lget(k);if(v==null){v=await idbGet(k);if(v!=null)lset(k,v)}if(v!=null)mem[k]=v}));
+  return{ready,
+    get:k=>mem[k]!=null?mem[k]:lget(k),
+    set(k,v,force){mem[k]=v;const ok=lset(k,v);const n=Date.now();
+      if(force||n-(lastIdb[k]||0)>2500){lastIdb[k]=n;idbPut(k,v)}
+      if(!ok&&!warned){warned=true;toast('Không lưu được vào bộ nhớ app. Hãy vào ⚙ › Thu/Nạp › Xuất file save để giữ tiến trình.')}
+      return ok}};
+})();
+function _readAuto(){let best=null;['vk_auto','vk_auto2'].forEach(k=>{try{const a=JSON.parse(VKStore.get(k));if(a&&a.s&&a.s.S&&(!best||(a.t||0)>(best.t||0)))best=a}catch(e){}});return best}
+let _shown=false;
+function _showSplash(){if(_shown)return;_shown=true;
+  ManHinhCho.show({
+    hasSave:()=>!!_readAuto(),
+    onStart(){showDiff()},
+    onContinue(){const a=_readAuto();if(!a)return showDiff();
+      try{DIF=DIFS.find(d=>d.id===a.dif)||DIFS[1];kiepMax=a.km||1;if(!applySnap(a.s))showDiff()}catch(e){showDiff()}}
+  })}
+VKStore.ready.then(_showSplash,_showSplash);
+setTimeout(_showSplash,2000);
 </script>
 <script>
 const R=['Phàm Nhân','Luyện Khí','Trúc Cơ','Kết Đan','Nguyên Anh','Hóa Thần','Luyện Hư','Hợp Thể','Đại Thừa','Độ Kiếp'];
@@ -891,7 +915,7 @@ function showLog(){const o=h('div','ovl'),b=h('div','bx');b.append(h('h3',null,'
 const SLK=i=>'vkslot'+i,LSK=['vktt','vkttl','vkttb'];
 function snapshot(){if(typeof S==='undefined'||!S)return null;const mc={};Object.keys(LOC).forEach(k=>mc[k]=LOC[k].mc||0);const ls={};LSK.forEach(k=>{try{ls[k]=localStorage.getItem(k)}catch(e){}});
  return{v:VERSION,t:Date.now(),name:'Kiếp '+(S.kiep||1)+' · '+R[S.r]+' · '+Math.floor(S.age)+' tuổi',S:S,mc:mc,ls:ls}}
-function applySnap(o){if(!o||!o.S)return false;S=o.S;Object.keys(o.mc||{}).forEach(k=>{if(LOC[k])LOC[k].mc=o.mc[k]});
+function applySnap(o){if(!o||!o.S)return false;S=o.S;LOC=genWorld(S.seed);mapPos.center=true;Object.keys(o.mc||{}).forEach(k=>{if(LOC[k])LOC[k].mc=o.mc[k]});
  Object.keys(o.ls||{}).forEach(k=>{try{if(o.ls[k]!=null)localStorage.setItem(k,o.ls[k])}catch(e){}});
  try{codex=(localStorage.getItem('vkttl')||'').split(',').filter(x=>x!=='').map(Number);seen=(localStorage.getItem('vkttb')||'').split(',').filter(x=>x)}catch(e){}
  mode='idle';view='main';sel='';tab='bag';q=[];choices=[];after=null;note='';migrate();render();return true}
@@ -915,10 +939,14 @@ checkUpdate();
 
 
 /* ===== Tự lưu để nút TIẾP TỤC hoạt động ===== */
-let _lastSave=0,_warned=false;
+/* ===== Tự lưu để nút TIẾP TỤC hoạt động (v2: localStorage + IndexedDB + bản dự phòng) ===== */
+let _lastSave=0,_bakAt=0;
 function autoSave(force){const n=Date.now();if(!force&&n-_lastSave<400)return;
- try{const s=snapshot();if(!s)return;_lastSave=n;localStorage.setItem('vk_auto',JSON.stringify({s:s,dif:DIF.id,km:kiepMax,t:n}))}
- catch(e){if(!_warned){_warned=true;try{alert('Không lưu được: app/trình duyệt đang chặn bộ nhớ. ('+e.name+')')}catch(x){}}}}
+  try{const s=snapshot();if(!s)return;_lastSave=n;
+    const prev=VKStore.get('vk_auto');
+    if(prev&&n-_bakAt>20000){_bakAt=n;VKStore.set('vk_auto2',prev,force)}
+    VKStore.set('vk_auto',JSON.stringify({s:s,dif:DIF.id,km:kiepMax,t:n}),force)}
+  catch(e){}}
 const _render=render;render=function(){const r=_render.apply(this,arguments);autoSave();return r};
 setInterval(()=>autoSave(true),1000);
 ['click','touchend','keyup'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(autoSave,50),true));
